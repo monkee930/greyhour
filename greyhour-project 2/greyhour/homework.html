@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homework - Greyhour</title>
+  <link rel="stylesheet" href="homework.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>Homework</h1>
+    <p class="sub">Your due dates in one place. Greyhour can suggest or start a focus session when something is due soon.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="addH">
+    <h2 id="addH">Add an assignment</h2>
+    <form id="addForm" class="addrow">
+      <input id="aTitle" type="text" placeholder="What is it? (e.g. Chapter 5 worksheet)" maxlength="120" aria-label="Assignment name" required>
+      <input id="aCourse" type="text" placeholder="Class (optional)" maxlength="60" aria-label="Class">
+      <input id="aDue" type="datetime-local" aria-label="Due date and time" required>
+      <button type="submit" class="primary">Add</button>
+    </form>
+    <p id="addMsg" class="msg" hidden></p>
+  </section>
+
+  <section class="panel" aria-labelledby="listH">
+    <div class="panelhead">
+      <h2 id="listH">Coming up</h2>
+      <label class="small"><input type="checkbox" id="showDone"> Show completed</label>
+    </div>
+    <p id="listMsg" class="msg" hidden></p>
+    <div id="groups"></div>
+    <p id="emptyMsg" class="muted" hidden>Nothing due right now. Add an assignment above, or connect Google Classroom or your school calendar below.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="clsH">
+    <h2 id="clsH">Google Classroom</h2>
+    <div id="clsOff">
+      <p class="muted">Show your Classroom assignments here. Greyhour reads the due dates off your Classroom <i>To-do</i> page while you are signed in, and keeps them on this computer. It can't read Classroom in the background, so the list updates whenever you open the To-do page, or when you press <i>Update now</i>.</p>
+      <details>
+        <summary>What does this do, exactly?</summary>
+        <ul class="howto">
+          <li>It runs only on classroom.google.com, and only after you press Connect.</li>
+          <li>It reads assignment names, class names and due dates from the To-do page. Nothing else on the page, and nothing is sent anywhere.</li>
+          <li>Google gives students no calendar link or feed for Classroom, so this works from what the page shows. It understands Classroom in English, and may need fixing when Google changes the page.</li>
+          <li>Disconnect removes everything it saved.</li>
+        </ul>
+      </details>
+      <button id="clsConnect" type="button" class="primary">Connect Google Classroom</button>
+      <p class="muted small">Using more than one Google account? After connecting, open your school's To-do page yourself once (go to Classroom, then To-do).</p>
+    </div>
+    <div id="clsOn" hidden>
+      <div class="clsrow">
+        <div class="status" id="clsStatus"></div>
+        <div class="actions">
+          <button id="clsUpdate" type="button" class="mini">Update now</button>
+          <button id="clsDebug" type="button" class="mini quiet">Copy debug info</button>
+          <button id="clsDisconnect" type="button" class="mini quiet">Disconnect</button>
+        </div>
+      </div>
+    </div>
+    <p id="clsMsg" class="msg" hidden></p>
+  </section>
+
+  <section class="panel" aria-labelledby="feedH">
+    <h2 id="feedH">School calendar</h2>
+    <p class="muted">Paste your calendar link and Greyhour will pull in your assignments and refresh them every 30 minutes. The link stays on this computer and is only used to download your calendar.</p>
+    <details>
+      <summary>Where do I find the link?</summary>
+      <ul class="howto">
+        <li><b>Canvas:</b> open Calendar, click <i>Calendar Feed</i> (bottom right), and copy the link.</li>
+        <li><b>Schoology:</b> open Calendar, click <i>Export</i>, and copy the link it shows.</li>
+        <li><b>Google Classroom:</b> use the Google Classroom box above. Class calendars belong to the teacher, so students normally don't get a calendar link for them.</li>
+        <li><b>Anything else</b> that gives you an .ics or webcal:// link works too.</li>
+      </ul>
+    </details>
+    <form id="feedForm" class="addrow">
+      <input id="fUrl" type="text" placeholder="https://... or webcal://..." aria-label="Calendar link" required>
+      <input id="fName" type="text" placeholder="Name (optional)" maxlength="40" aria-label="Calendar name">
+      <button type="submit" class="primary">Connect</button>
+    </form>
+    <p id="feedMsg" class="msg" hidden></p>
+    <ul id="feeds" class="feeds"></ul>
+    <p id="noFeeds" class="muted small" hidden>No calendars connected yet.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="setH">
+    <h2 id="setH">Reminders and auto-start</h2>
+    <label class="opt"><input type="checkbox" id="sSuggest"><span>Suggest a focus session in the popup when something is due soon</span></label>
+    <label class="opt"><input type="checkbox" id="sNotify"><span>Send me a notification when something is due soon <em class="muted">(Chrome will ask for permission)</em></span></label>
+    <label class="opt"><input type="checkbox" id="sAuto"><span>Start a focus session automatically when something is due within <input type="number" id="sAutoH" min="1" max="48" aria-label="Hours before the due time"> hours</span></label>
+    <p class="muted small indent">It only starts when nothing else is running, at most once every couple of hours, and never twice for the same assignment within 4 hours. Press Stop in the popup to end a session.</p>
+    <div class="nums">
+      <label>"Due soon" means within <input type="number" id="sSoon" min="1" max="168"> hours</label>
+      <label>Session length <input type="number" id="sMin" min="5" max="180"> minutes</label>
+    </div>
+    <p id="setMsg" class="msg" hidden></p>
+  </section>
+</main>
+<script src="shared.js"></script>
+<script src="hwcore.js"></script>
+<script src="homework.js"></script>
+<script src="homework-feeds.js"></script>
+<script src="homework-classroom.js"></script>
+</body>
+</html>

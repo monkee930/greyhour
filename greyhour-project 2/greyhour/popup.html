@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Greyhour</h1>
+    <span id="badge" class="badge">Off</span>
+  </header>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <div id="shareNotice" class="notice share-notice" hidden>
+    <p><b>One anonymous number.</b> Now and then Greyhour sends the developer how many pages it blocked, like <code>{"count":12}</code>. No sites, no names, no ID. You can turn it off any time under Privacy.</p>
+    <div class="buttons">
+      <button id="shareOk" class="primary">Okay</button>
+      <button id="shareOff" class="secondary">Turn off</button>
+    </div>
+  </div>
+
+  <section class="timer">
+    <div id="time" class="time">--:--</div>
+    <p id="status" class="status">Pick a session length to start</p>
+    <div id="dots" class="dots"></div>
+    <div class="buttons">
+      <button class="primary" data-min="25">25 min</button>
+      <button class="primary" data-min="45">45 min</button>
+      <button class="primary" data-min="60">60 min</button>
+    </div>
+    <button id="pomo" class="secondary full">Start Pomodoro</button>
+    <button id="stop" class="ghost">Stop</button>
+
+    <div id="friction" class="friction" hidden>
+      <p id="frTitle" class="fr-title"></p>
+      <p id="frInfo" class="fr-info"></p>
+      <div id="frWaitBox" class="fr-bar" hidden><i id="frBar"></i></div>
+      <div id="frTypeBox" hidden>
+        <p id="frSentence" class="fr-sentence"></p>
+        <input id="frInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+               aria-label="Type the sentence above to stop">
+      </div>
+      <div class="buttons">
+        <button id="frKeep" class="primary">Keep focusing</button>
+        <button id="frConfirm" class="danger" disabled>Stop now</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="blockThis" class="blockthis" hidden>
+    <button id="blockBtn" class="secondary full">Block this site</button>
+  </section>
+
+  <h2>Homework</h2>
+  <section class="hw">
+    <div id="hwSuggest" class="suggest" hidden>
+      <div class="suggest-text">
+        <b id="hwSuggestTitle"></b>
+        <span id="hwSuggestWhen"></span>
+      </div>
+      <button id="hwStart" class="primary">Start</button>
+    </div>
+    <ul id="hwList" class="hwlist"></ul>
+    <p id="hwEmpty" class="note" hidden></p>
+    <button id="hwOpen" class="secondary full">Open homework page</button>
+  </section>
+
+  <h2>Distractions blocked</h2>
+  <div class="cards">
+    <div class="card"><div id="today" class="num">0</div><div class="label">Today</div></div>
+    <div class="card"><div id="week" class="num">0</div><div class="label">7 days</div></div>
+    <div class="card"><div id="total" class="num">0</div><div class="label">All time</div></div>
+  </div>
+  <div id="chart" class="chart"></div>
+
+  <details>
+    <summary>Schedule</summary>
+    <label class="row"><input type="checkbox" id="schedOn"> Turn on automatically</label>
+    <div id="days" class="days"></div>
+    <div class="times">
+      <label>From <input type="time" id="schedStart"></label>
+      <label>To <input type="time" id="schedEnd"></label>
+    </div>
+    <p id="schedNote" class="note"></p>
+  </details>
+
+  <details>
+    <summary>Pomodoro settings</summary>
+    <div class="grid">
+      <label>Focus (min) <input type="number" id="pFocus" min="1" max="180"></label>
+      <label>Short break <input type="number" id="pShort" min="1" max="60"></label>
+      <label>Long break <input type="number" id="pLong" min="1" max="120"></label>
+      <label>Rounds <input type="number" id="pRounds" min="1" max="12"></label>
+    </div>
+    <p class="note">The long break comes after the last round, then the cycle starts over. Changes apply to the next Pomodoro you start.</p>
+  </details>
+
+  <details>
+    <summary>Greyscale</summary>
+    <label class="field">Turn web pages grey
+      <select id="greyMode">
+        <option value="off">Never</option>
+        <option value="focus">During focus sessions</option>
+        <option value="always">Always</option>
+      </select>
+    </label>
+    <p class="note">Pages without colour are less tempting and easier on the eyes, which can make studying calmer. This greys the pages you browse, images and video included. Chrome's own tabs and toolbar stay coloured. It takes effect right away, with no reload.</p>
+  </details>
+
+  <details>
+    <summary>Stopping early</summary>
+    <label class="field">When I stop a session early
+      <select id="frMode">
+        <option value="wait">Make me wait first</option>
+        <option value="type">Make me type a sentence</option>
+        <option value="off">Let me stop instantly</option>
+      </select>
+    </label>
+    <label class="field" id="frWaitField">Seconds to wait
+      <input type="number" id="frWaitSec" min="5" max="300">
+    </label>
+    <p class="note">Stopping in the first minute after you start is always instant, in case you tapped by mistake. While a session runs, you can't remove blocked sites or change these settings; stop the session first.</p>
+    <p id="frStats" class="note"></p>
+  </details>
+
+  <details>
+    <summary>Blocked sites</summary>
+    <div id="presets" class="presets"></div>
+    <p class="note">Your own sites (one per line)</p>
+    <textarea id="sites" rows="4" placeholder="example.com"></textarea>
+    <button id="save" class="primary full">Save sites</button>
+  </details>
+
+  <details id="privacyBox" hidden>
+    <summary>Privacy</summary>
+    <label class="row"><input type="checkbox" id="shareToggle"> Share an anonymous block count with the developer</label>
+    <p class="note">About once an hour, if something was blocked, Greyhour sends one message with a single number, like <code>{"count":12}</code>, so the developer can see roughly how many distractions it blocks overall. It never sends sites, URLs, searches, names, an ID or cookies, and nothing is sent until you have seen the notice about it. Turning this off also deletes the count that was waiting. Everything else stays on this computer.</p>
+    <p id="shareStats" class="note"></p>
+  </details>
+
+  <footer>
+    <label class="row"><input type="checkbox" id="toggle"> Always on (no timer)</label>
+    <p class="note">Shortcut: <b id="shortcut">...</b> starts or stops a session. <a href="#" id="changeShortcut">Change</a></p>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="config.js"></script>
+  <script src="hwcore.js"></script>
+  <script src="popup.js"></script>
+  <script src="popup-hw.js"></script>
+</body>
+</html>
